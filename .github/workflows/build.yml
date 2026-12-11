@@ -1,0 +1,68 @@
+name: build
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/being24/latex-docker:latest
+      options: --user root
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with upLaTeX
+        run: |
+          latexmk -pdfdvi main.tex
+          cp main.pdf CSS2027_sample_uplatex.pdf
+          latexmk -C main.tex
+
+      - name: Build with LuaLaTeX
+        run: |
+          latexmk -lualatex main.tex
+          cp main.pdf CSS2027_sample.pdf
+
+      - name: Package distribution zip
+        run: |
+          zip -r CSS2027_latex_template.zip \
+            css2027.cls main.tex bibliography.bbx references.bib \
+            .latexmkrc figures/dummy.pdf README.md LICENSE
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: css2027-latex-template
+          path: |
+            CSS2027_sample.pdf
+            CSS2027_sample_uplatex.pdf
+            CSS2027_latex_template.zip
+
+  release:
+    permissions:
+      contents: write
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: css2027-latex-template
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          gh release create "${VERSION}" \
+            --title "CSS 2027 LaTeX テンプレート ${VERSION}" \
+            --notes "カーリング科学シンポジウム 2027 の LaTeX 予稿テンプレート（ZIP）と見本 PDF です。" \
+            CSS2027_latex_template.zip CSS2027_sample.pdf

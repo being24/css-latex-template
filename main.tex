@@ -1,0 +1,99 @@
+\documentclass{css2027}
+
+% タイトル（必須）
+\title{カーリング科学シンポジウム 2027 予稿テンプレート}
+
+% サブタイトル（不要な場合はコメントアウトまたは空にしてください）
+\subtitle{LaTeX 版執筆要領}
+
+% 著者名（発表者の先頭に「○」を付け、所属番号を \affil{1} で指定してください）
+\author{○信州 太郎\affil{1}，上田 花子\affil{2}}
+
+% 所属（改行は \\ で区切ってください）
+\affiliation{%
+    1) 信州大学繊維学部\\
+    2) カーリング科学研究所
+}
+
+\begin{document}
+
+\maketitle
+
+\section{はじめに}
+
+本稿は，カーリング科学シンポジウム 2027 の発表原稿を作成するための LaTeX テンプレート兼執筆要領である．本テンプレートは LuaLaTeX および upLaTeX の両方でコンパイルできるように構成されている．
+
+提出する発表原稿の仕様は次のとおりである．
+
+\begin{itemize}
+    \item \textbf{用紙およびレイアウト}：A4 判，2 段組（上下余白 \SI{20}{mm}，左右余白 \SI{18}{mm}，段間 \SI{8}{mm}，本文 \SI{10}{pt}）
+    \item \textbf{ページ数}：1〜4 ページ
+    \item \textbf{提出形式}：PDF ファイル（フォントを埋め込んだ形式で出力すること）
+    \item \textbf{著作権と公開}：発表原稿の著作権は著者に帰属する．提出された原稿は本シンポジウムのウェブサイトで公開するため，公開に同意のうえ提出すること
+    \item \textbf{既発表の内容}：既発表の内容であっても投稿可能である
+\end{itemize}
+
+\section{レイアウトと記述方法}
+
+\subsection{タイトル・著者・所属}
+
+プリアンブルで \texttt{\textbackslash title}，\texttt{\textbackslash subtitle}（任意），\texttt{\textbackslash author}，\texttt{\textbackslash affiliation} を記述する．発表者（登壇者）の氏名の先頭には「○」を付し，著者と所属の対応は上付き番号（\texttt{\textbackslash affil\{1\}}）で示す．英語で執筆する場合も，同じマクロに英語のタイトル・著者・所属を記述すればよい．
+
+\subsection{見出しと数式}
+
+見出しは \texttt{\textbackslash section}，\texttt{\textbackslash subsection}，\texttt{\textbackslash subsubsection} を用いて左揃えゴシック体で組まれる．数式は \texttt{amsmath}・\texttt{mathtools}・\texttt{siunitx} を利用でき，たとえばストーンの減速運動は \Eq{eq:motion} のように記述できる．
+
+\begin{equation}
+    m \frac{dv}{dt} = -\mu(v) m g
+    \label{eq:motion}
+\end{equation}
+
+ここで，$m$ はストーン質量（約 \SI{19.96}{kg}），$v$ は並進速度，$\mu(v)$ は氷面との動摩擦係数，$g$ は重力加速度である．
+
+\section{図表および参考文献}
+
+\subsection{図表の挿入と参照}
+
+図のキャプションは図の下，表のキャプションは表の上に配置する．本文からの参照には \texttt{\textbackslash Fig}，\texttt{\textbackslash Table}，\texttt{\textbackslash Eq} マクロを用意しており，\Fig{fig:sample} および \Table{tab:sample} のように表記を統一できる．
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/dummy.pdf}
+    \caption{図の挿入例（ベクトル形式の PDF または高解像度の PNG/JPEG を推奨）}
+    \label{fig:sample}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{本テンプレートの主な組版仕様}
+    \label{tab:sample}
+    \begin{tabular}{ll}
+        \toprule
+        項目 & 設定値 \\
+        \midrule
+        用紙サイズ & A4（210 $\times$ \SI{297}{mm}） \\
+        余白（上下 / 左右） & \SI{20}{mm} / \SI{18}{mm} \\
+        段組 / 段間 & 2 段組 / \SI{8}{mm} \\
+        本文サイズ / 行送り & \SI{10}{pt} / \SI{14.5}{pt} \\
+        ページ数 & 1〜4 ページ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{参考文献の引用}
+
+参考文献は \texttt{biblatex}（\texttt{biber}）で管理しており，\texttt{references.bib} に書誌情報を記述して \texttt{\textbackslash cite} コマンドで引用する\cite{ref:jensen2004curling,ref:ito2020digitalcurling}．本文末尾に \texttt{\textbackslash printbibliography[title=参考文献]} を置くことで引用順に一覧が出力される．
+
+\section{コンパイル方法}
+
+ローカル環境では同梱の \texttt{.latexmkrc} を用いて \texttt{latexmk main.tex} を実行する．既定は LuaLaTeX であり，upLaTeX でコンパイルする場合は \texttt{latexmk -pdfdvi main.tex} を実行するか，\texttt{.latexmkrc} 内の \texttt{\$pdf\_mode} を \texttt{3} に変更する．
+
+Overleaf を利用する場合は，配布 ZIP ファイルを新規プロジェクトとしてアップロードし，メニューの Compiler を「LuaLaTeX」に設定してコンパイルする．
+
+\section*{謝辞}
+
+謝辞が必要な場合は，番号なし見出し（\texttt{\textbackslash section*\{謝辞\}}）を用いて末尾に記載する．不要な場合は本節を削除する．
+
+\printbibliography[title=参考文献]
+
+\end{document}
