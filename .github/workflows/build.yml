@@ -30,13 +30,35 @@ jobs:
           latexmk -lualatex main.tex
           cp main.pdf CSS2027_sample.pdf
 
+      - name: Upload built PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: css2027-sample-pdfs
+          path: |
+            CSS2027_sample.pdf
+            CSS2027_sample_uplatex.pdf
+
+  package-and-release:
+    permissions:
+      contents: write
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download built PDFs
+        uses: actions/download-artifact@v4
+        with:
+          name: css2027-sample-pdfs
+
       - name: Package distribution zip
         run: |
           zip -r CSS2027_latex_template.zip \
             css2027.cls main.tex bibliography.bbx references.bib \
             .latexmkrc figures/dummy.pdf README.md LICENSE
 
-      - name: Upload artifacts
+      - name: Upload distribution artifact
         uses: actions/upload-artifact@v4
         with:
           name: css2027-latex-template
@@ -45,19 +67,8 @@ jobs:
             CSS2027_sample_uplatex.pdf
             CSS2027_latex_template.zip
 
-  release:
-    permissions:
-      contents: write
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: css2027-latex-template
-
       - name: Create release
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
