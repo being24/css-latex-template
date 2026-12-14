@@ -22,17 +22,20 @@ else
 endif
 
 DIST_ZIP=CSS2027_latex_template.zip
-DIST_FILES=css2027.cls main.tex bibliography.bbx references.bib .latexmkrc figures/dummy.pdf README.md LICENSE
+DIST_FILES=css2027.cls main.tex bibliography.bbx references.bib .latexmkrc .devcontainer/devcontainer.json figures/dummy.pdf README.md LICENSE
 
 .DEFAULT_GOAL := pdf
 
-.PHONY: pdf pdf-uplatex zip clean
+.PHONY: pdf pdf-uplatex pdf-lualatex zip clean
 
 pdf:
-	$(LATEXMK_CMD) -lualatex main.tex
+	$(LATEXMK_CMD) main.tex
 
 pdf-uplatex:
 	$(LATEXMK_CMD) -pdfdvi main.tex
+
+pdf-lualatex:
+	$(LATEXMK_CMD) -lualatex main.tex
 
 zip:
 	rm -f $(DIST_ZIP)

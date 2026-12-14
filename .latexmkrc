@@ -12,6 +12,6 @@ $biber      = 'biber --bblencoding=utf8 -u -U --output_safechars %O %S';
 
 $clean_ext = "$clean_ext run.xml bbl";
 
-# 既定は LuaLaTeX (4)。upLaTeX を使う場合は 3 に変更するか、latexmk -pdfdvi を実行してください。
-$pdf_mode   = 4;
+# 既定は upLaTeX(3)。LuaLaTeX を使う場合は 4 に変更する。
+$pdf_mode   = 3;
 $max_repeat = 10;

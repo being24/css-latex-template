@@ -1,0 +1,37 @@
+{
+  "name": "CSS 2027 LaTeX",
+  "image": "ghcr.io/being24/latex-docker:latest",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "James-Yu.latex-workshop"
+      ],
+      "settings": {
+        "latex-workshop.latex.tools": [
+          {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+              "%DOCFILE_EXT%"
+            ]
+          }
+        ],
+        "latex-workshop.latex.recipes": [
+          {
+            "name": "compile",
+            "tools": [
+              "latexmk"
+            ]
+          }
+        ],
+        "latex-workshop.latex.autoBuild.run": "onSave",
+        "latex-workshop.view.pdf.viewer": "tab",
+        "latex-workshop.latex.autoClean.run": "onFailed"
+      }
+    }
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workdir,type=bind",
+  "workspaceFolder": "/workdir",
+  "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "containerUser": "ubuntu"
+}

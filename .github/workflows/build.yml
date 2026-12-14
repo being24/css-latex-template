@@ -19,15 +19,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build with upLaTeX
-        run: |
-          latexmk -pdfdvi main.tex
-          cp main.pdf CSS2027_sample_uplatex.pdf
-          latexmk -C main.tex
-
       - name: Build with LuaLaTeX
         run: |
           latexmk -lualatex main.tex
+          cp main.pdf CSS2027_sample_lualatex.pdf
+          latexmk -C main.tex
+
+      - name: Build with upLaTeX (default)
+        run: |
+          latexmk main.tex
           cp main.pdf CSS2027_sample.pdf
 
       - name: Upload built PDFs
@@ -36,7 +36,7 @@ jobs:
           name: css2027-sample-pdfs
           path: |
             CSS2027_sample.pdf
-            CSS2027_sample_uplatex.pdf
+            CSS2027_sample_lualatex.pdf
 
   package-and-release:
     permissions:
@@ -56,7 +56,8 @@ jobs:
         run: |
           zip -r CSS2027_latex_template.zip \
             css2027.cls main.tex bibliography.bbx references.bib \
-            .latexmkrc figures/dummy.pdf README.md LICENSE
+            .latexmkrc .devcontainer/devcontainer.json \
+            figures/dummy.pdf README.md LICENSE
 
       - name: Upload distribution artifact
         uses: actions/upload-artifact@v4
@@ -64,7 +65,7 @@ jobs:
           name: css2027-latex-template
           path: |
             CSS2027_sample.pdf
-            CSS2027_sample_uplatex.pdf
+            CSS2027_sample_lualatex.pdf
             CSS2027_latex_template.zip
 
       - name: Create release

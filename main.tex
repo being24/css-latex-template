@@ -86,9 +86,9 @@
 
 \section{コンパイル方法}
 
-ローカル環境では同梱の \texttt{.latexmkrc} を用いて \texttt{latexmk main.tex} を実行する．既定は LuaLaTeX であり，upLaTeX でコンパイルする場合は \texttt{latexmk -pdfdvi main.tex} を実行するか，\texttt{.latexmkrc} 内の \texttt{\$pdf\_mode} を \texttt{3} に変更する．
+ローカル環境では同梱の \texttt{.latexmkrc} を用いて \texttt{latexmk main.tex} を実行する．既定は upLaTeX であり，LuaLaTeX でコンパイルする場合は \texttt{latexmk -lualatex main.tex} を実行するか，\texttt{.latexmkrc} 内の \texttt{\$pdf\_mode} を \texttt{4} に変更する．
 
-Overleaf を利用する場合は，配布 ZIP ファイルを新規プロジェクトとしてアップロードし，メニューの Compiler を「LuaLaTeX」に設定してコンパイルする．
+Overleaf を利用する場合は，配布 ZIP ファイルを新規プロジェクトとしてアップロードし，メニューの Compiler を「LaTeX」に設定してコンパイルする（LuaLaTeX を利用する場合は \texttt{.latexmkrc} の \texttt{\$pdf\_mode} を \texttt{4} に変更し，Compiler を「LuaLaTeX」に設定する）．
 
 \section*{謝辞}
 
